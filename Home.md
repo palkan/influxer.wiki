@@ -1,7 +1,8 @@
-Welcome to the influxer wiki!
+Welcome to the Influxer wiki!
 
-Influxer is an ActiveRecord-like wrapper for [influxdb-ruby](https://github.com/influxdb/influxdb-ruby) with many useful features, such as:
-- Familar query language (use `select`, `where`, `not`, `group` etc).
+## Summary
+Influxer provides an ActiveRecord-style way to work with [InfluxDB](//influxdb.com) with many useful features, such as:
+- Familiar query language (use `select`, `where`, `not`, `group` etc).
 - Support for Regex conditions: `where(page_id: /^home\/.*/) #=> select * ... where page_id=~/^home\/.*/`.
 - Special query methods for InfluxDB: 
     - `time` - group by time (e.g. `Metrics.time(:hour) => # select * ... group by time(1h)`);
