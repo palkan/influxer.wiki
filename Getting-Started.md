@@ -37,7 +37,7 @@ INFLUXDB_USER=root INFLUXDB_PASSWORD=root rails s
 ```
 - or using 
 ```ruby
-Influxer.configure do 
+Influxer.configure do |config|
 ... 
 end
 ```
