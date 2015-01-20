@@ -31,6 +31,10 @@ production:
     password: 123456
 ...
 ```
+- from env variables
+```shell
+INFLUXDB_USER=root INFLUXDB_PASSWORD=root rails s
+```
 - or using 
 ```ruby
 Influxer.configure do 
