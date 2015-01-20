@@ -10,8 +10,8 @@ And run `bundle install`.
 
 ## Configuration
 
-Influxer supports three different ways of configuration (which can be used together):
-- separate config file
+Influxer uses [anyway_config](https://github.com/palkan/anyway_config) to load configuration. You can set config params:
+- in a separate config file
 ```ruby
 # <Rails root>/config/influxdb.yml
 development:
@@ -22,7 +22,7 @@ production:
 test:
  ...
 ```
-- `secrets.yml` entry for `influxdb`
+- as `secrets.yml` entry for `influxdb`
 ```ruby
 # secrets.yml
 production:
@@ -31,7 +31,7 @@ production:
     password: 123456
 ...
 ```
-- using 
+- or using 
 ```ruby
 Influxer.configure do 
 ... 
