@@ -31,7 +31,11 @@ Metrics.where(user_id: [1,2]) #=> select * from data where (user_id=1 or user_id
 Metrics.where("user_id > 1") #=> select * from data where user_id>1
 
 # other usual SQL functions
-Metrics.group(:user_id).limit(10) select * from data group by user_id limit 10
+Metrics.group(:user_id).limit(10) #=> select * from data group by user_id limit 10
+
+# and calculations methods
+Metrics.time(:h).count("distinct(user_id)").mean(:req_time)
+#=> select count(distinct(user_id)), mean(req_time) from data group by time(1h)
 ```
 
 ### Special functions
