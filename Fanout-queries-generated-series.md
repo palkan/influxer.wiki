@@ -1,7 +1,8 @@
 If you're using InfluxDB 0.8 or less then you are likely to use [fanout queries](http://influxdb.com/docs/v0.8/api/continuous_queries.html) which generate a lot of series.
 
 
-Suppose you have series of the following kind: `visits_by_<day|hour|month>_user_<user_id>`. 
+Suppose you have series of the following kind: `visits_by_<day|hour|month>_user_<user_id>`.
+
 Influxer provide an easy way to handle such series as one. 
 
 ```ruby
