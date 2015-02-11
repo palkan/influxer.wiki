@@ -16,7 +16,7 @@ There are several options for `has_metrics`:
 - `class_name` - name of metrics class as string;
 - `inherits` - array of owner instance attributes to be added to metrics point by default.
 
-```
+```ruby
 # suppose we have user which belongs to account
 # and our metrics contain information about both
 class User < ActiveRecord::Base
@@ -27,3 +27,4 @@ end
 u=User.find(10)
 #<User: id=10, account_id=1>
 u.metrics.write! # writes point (user_id: 10, account_id: 1)
+```
