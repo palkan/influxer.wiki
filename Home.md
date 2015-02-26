@@ -1,7 +1,5 @@
 Welcome to the Influxer wiki!
 
-Work in progress.
-
 ## Contents
 1. [Getting started with Influxer](/palkan/influxer/wiki/Getting-Started) (installation, configuration, simple metrics).
 2. [Query functions](/palkan/influxer/wiki/Query-methods).
