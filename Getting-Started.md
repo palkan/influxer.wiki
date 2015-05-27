@@ -114,7 +114,7 @@ class MyMetrics < Influxer::Metrics
 end
 
 # build point (but not write to db)
-point = MyMetrics.build user_id: 1, load_time: 123
+point = MyMetrics.new user_id: 1, load_time: 123
 point.user_id #=> 1
 point.load_time = 100 #=> 100
 
