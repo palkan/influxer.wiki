@@ -7,7 +7,7 @@ class Account < ActiveRecord:Base
   has_metrics
 end
 
-Account.find(1).metrics.write! #=> writes point (account_id: 1) to specified (in AccountMetrics) series
+Account.find(1).metrics.write #=> writes point (account_id: 1) to specified (in AccountMetrics) series
 Account.find(1).metrics.time(:hour) #=> select * from ... where account_id=1 group by time(1h)
 ```
 
@@ -26,5 +26,5 @@ end
 
 u=User.find(10)
 #<User: id=10, account_id=1>
-u.metrics.write! # writes point (user_id: 10, account_id: 1)
+u.metrics.write # writes point (user_id: 10, account_id: 1)
 ```
