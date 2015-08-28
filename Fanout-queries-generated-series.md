@@ -1,3 +1,5 @@
+**NOTE**: Only for Influxer 0.2.x.
+
 If you're using InfluxDB 0.8 or less then you are likely to use [fanout queries](http://influxdb.com/docs/v0.8/api/continuous_queries.html) which generate a lot of series.
 
 
