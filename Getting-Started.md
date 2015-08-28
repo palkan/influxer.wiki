@@ -1,3 +1,5 @@
+**NOTE**: Wiki is updated for version 0.3 which supports InfluxDB 0.9.x.
+
 ## Installation
 
 Add 'influxer' to your Gemfile:
@@ -86,13 +88,15 @@ MyMetrics.all #=> select * from merge(data_1,data_2)
 You can even set series name as a Proc (but it make sense only in case of integrating with ActiveRecord).
 
 ### Write data points
-Before you can write data points to InfluxDB you should add _attributes_ to your class.
+Before you can write data points to InfluxDB you should add _attributes_ and (optionally) _tags_ to your class.
 
 ```ruby
 class MyMetrics < Influxer::Metrics
   set_series :data
+  # generates getters/setters for tags and store tag names as `MyMetrics.tag_names` 
+  tags :user_id, :server
   # generates getters/setters for attributes
-  attributes :user_id, :load_time
+  attributes :load_time
 end
 ```
 
@@ -101,10 +105,10 @@ Now you can build and write points. Moreover, `Influxer::Metrics` include Active
 ```ruby
 class MyMetrics < Influxer::Metrics
   set_series :data
-  # generates getters/setters for attributes
-  attributes :user_id, :load_time
+  tags :user_id, :server
+  attributes :load_time
 
-  validates :load_time, presence: true
+  validates :load_time, :server, presence: true
 
   before_write :normalize_load_time
 
@@ -114,9 +118,13 @@ class MyMetrics < Influxer::Metrics
 end
 
 # build point (but not write to db)
-point = MyMetrics.new user_id: 1, load_time: 123
+point = MyMetrics.new user_id: 1, load_time: 123, server: 'eu'
 point.user_id #=> 1
 point.load_time = 100 #=> 100
+
+# you can access tags and values separately
+point.tags #=> { server: 'eu', user_id: 1 }
+point.values #=> { load_time: 123 }
 
 # and then you can write your data
 point.write #=> returns point
@@ -125,7 +133,7 @@ point.write #=> returns point
 point.write! #=> raise Influxer::MetricsError
 
 # you can write data without build
-MyMetrics.write(user_id: 1, load_time: 200) #=> returns new point
+MyMetrics.write(user_id: 1, load_time: 200, server: 'eu') #=> returns new point
 
 point2 = MyMetrics.build user_id: 1, load_time: 0
 point2.write! #=> raise Influxer::MetricsInvalid 
