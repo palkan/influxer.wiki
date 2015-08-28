@@ -1,5 +1,3 @@
-**NOTE**: Wiki is updated for version 0.3 which supports InfluxDB 0.9.x.
-
 ## Installation
 
 Add 'influxer' to your Gemfile:
