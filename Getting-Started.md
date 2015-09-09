@@ -3,7 +3,7 @@
 Add 'influxer' to your Gemfile:
 
 ```ruby
-gem "influxer", "~>0.1"
+gem "influxer", "~>0.3.0"
 ```
 
 And run `bundle install`.
