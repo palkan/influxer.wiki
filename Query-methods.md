@@ -36,6 +36,10 @@ Metrics.group(:user_id).limit(10) #=> select * from data group by user_id limit 
 # and calculations methods
 Metrics.time(:h).count("distinct(user_id)").mean(:req_time)
 #=> select count(distinct(user_id)), mean(req_time) from data group by time(1h)
+
+# with aliases
+Metrics.past(:h).percentile(:val, 80, 'p1').percentile(:val, 90, 'p90')
+#=> select percentile(val,80) as p80, percentile(val,90) as p90 from data where time > now() - 1h
 ```
 
 ### Special functions
@@ -56,4 +60,10 @@ Metrics.past(:hour) #=> select * from data where time > now() - 1h
 
 # use 'since' to load data since specified date
 Metrics.since(Time.utc(2014,12,31)) => # select * ... where time > 1419984000s
+```
+
+If you do not need denormalized result use `normalized` method:
+
+```ruby
+Metrics.time(:h).limit(10).normalized #=> [{ "name" => "data", "columns" => [...], "values" => [...] }]
 ```
