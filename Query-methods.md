@@ -40,14 +40,13 @@ Metrics.time(:h).count("distinct(user_id)").mean(:req_time)
 # with aliases
 Metrics.past(:h).percentile(:val, 80, 'p1').percentile(:val, 90, 'p90')
 #=> select percentile(val,80) as p80, percentile(val,90) as p90 from data where time > now() - 1h
-```
 
 # order
 Metrics.order(cpu: :desc) #=> select * from data order by cpu desc
 
 # or with raw string
 Metrics.order('cpu desc, memory high') #=> select * from data order by cpu desc, memory high
-
+```
 
 ### Special functions
 
