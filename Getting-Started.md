@@ -61,6 +61,14 @@ username: root
 password: root
 ```
 
+### Time Precision
+
+By default, Influxer uses `'ns'` precision.
+
+**NOTE:** if you want to use other precision than `'ns'`, `'ms'` or `'s'`, you should convert `Time`-like values yourself (into `epoch_time`, i.e. numeric values).
+
+For InfluxDB >= 1.3 you can specify `config.time_duration_suffix_enabled = true` to make Influxer use timestamp values with suffixes (i.e. `time > 1420070400000000000ns`). 
+
 ## Read'n'write
 
 To start working with InfluxDB data you should create _metrics_ class.
